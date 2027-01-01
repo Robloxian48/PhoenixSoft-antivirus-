@@ -1,0 +1,14 @@
+name: Build PhoenixSoft
+on: [push, workflow_dispatch]
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pyinstaller psutil
+      - run: pyinstaller --onefile --windowed --uac-admin --name PhoenixSoft --add-data "signatures.txt;." app.py
+        working-directory: windows
+      - uses: actions/upload-artifact@v4
+        with: { name: PhoenixSoft-exe, path: windows/dist/PhoenixSoft.exe }
